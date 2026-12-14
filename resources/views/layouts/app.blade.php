@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Skrining Gizi Lanjut') — RSPAD Gatot Soebroto</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-rspad.png?v=1') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/logo-rspad.png?v=1') }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -134,9 +136,9 @@
 
             buildHtml(imgSrc, title, message, listItems = []) {
                 const listHtml = listItems.length
-                    ? `<ul class="mt-3 text-left text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-lg p-3 space-y-1 list-disc pl-6">
-                           ${listItems.map(item => `<li>${item}</li>`).join('')}
-                       </ul>`
+                    ? `<ul class="mt-3 text-left text-xs text-slate-700 bg-slate-50 border border-slate-200 rounded-lg p-3 space-y-1 list-disc pl-6 marker:text-rose-500">
+                        ${listItems.map(item => `<li>${item}</li>`).join('')}
+                    </ul>`
                     : '';
 
                 return `

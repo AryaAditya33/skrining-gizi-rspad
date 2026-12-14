@@ -9,7 +9,6 @@
      @keydown.escape.window="closeModal()"
      x-effect="document.body.classList.toggle('overflow-hidden', modalOpen)">
 
-    {{-- Header Halaman + Jam Real-Time WIB --}}
     <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
             <h1 class="text-xl sm:text-2xl font-semibold text-slate-900 tracking-tight">
@@ -28,7 +27,6 @@
         </div>
     </div>
 
-    {{-- KPI Cards --}}
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
         <div class="bg-white rounded-xl border border-slate-200 p-5 flex items-center justify-between">
             <div>
@@ -70,7 +68,6 @@
         </div>
     </div>
 
-    {{-- Table Card --}}
     <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
         <div class="px-5 py-4 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
             <form method="GET" action="{{ route('screenings.index') }}" class="flex flex-wrap items-center gap-2.5 w-full md:w-auto">
@@ -107,7 +104,6 @@
             </div>
         </div>
 
-        {{-- Table Wrapper dengan Custom Scrollbar --}}
         <div class="overflow-x-auto custom-scrollbar pb-1">
             <table class="w-full text-sm text-left">
                 <thead>
@@ -138,12 +134,12 @@
                             </td>
                             <td class="px-5 py-4 whitespace-nowrap">
                                 @if ($item->screening_type === 'obstetri')
-                                    <span class="inline-flex items-center gap-1.5 rounded-md bg-med-blue-soft px-2.5 py-1 text-xs font-medium text-med-blue">
+                                    <span class="inline-flex items-center gap-2 rounded-md bg-slate-50 border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-700">
                                         <span class="w-1.5 h-1.5 rounded-full bg-med-blue"></span>
                                         Obstetri / Kehamilan
                                     </span>
                                 @else
-                                    <span class="inline-flex items-center gap-1.5 rounded-md bg-med-teal-soft px-2.5 py-1 text-xs font-medium text-med-teal-dark">
+                                    <span class="inline-flex items-center gap-2 rounded-md bg-slate-50 border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-700">
                                         <span class="w-1.5 h-1.5 rounded-full bg-med-teal"></span>
                                         Ginekologi / Onkologi
                                     </span>
@@ -152,11 +148,11 @@
                             <td class="px-5 py-4 whitespace-nowrap">
                                 <div class="flex items-center gap-2">
                                     @if ($item->needs_ttg_followup)
-                                        <span class="inline-flex items-center rounded-md bg-rose-50 border border-rose-200 px-2.5 py-0.5 text-xs font-semibold text-rose-700">
+                                        <span class="inline-flex items-center rounded-md bg-rose-600 px-2.5 py-0.5 text-[11px] font-medium text-white">
                                             Rujuk TTG
                                         </span>
                                     @else
-                                        <span class="inline-flex items-center rounded-md bg-med-teal-soft border border-med-teal/25 px-2.5 py-0.5 text-xs font-semibold text-med-teal-dark">
+                                        <span class="inline-flex items-center rounded-md bg-med-teal-dark px-2.5 py-0.5 text-[11px] font-medium text-white">
                                             Risiko Rendah
                                         </span>
                                     @endif
@@ -170,8 +166,8 @@
                             </td>
                             <td class="px-5 py-4 whitespace-nowrap">
                                 @if ($item->is_reported_to_ttg)
-                                    <div class="inline-flex items-center gap-1.5 text-xs font-medium text-med-teal-dark">
-                                        <svg class="w-4 h-4 text-med-teal" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <div class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700">
+                                        <svg class="w-4 h-4 text-med-teal shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                                         </svg>
                                         Sudah Dilaporkan
@@ -242,9 +238,6 @@
         @endif
     </div>
 
-    {{-- ===================================================================== --}}
-    {{-- MODAL TAMBAH SKRINING GIZI LANJUT                                     --}}
-    {{-- ===================================================================== --}}
     <div x-show="modalOpen" x-cloak class="fixed inset-0 z-50 overflow-hidden" role="dialog" aria-modal="true">
         <div x-show="modalOpen"
              x-transition:enter="ease-out duration-250"
@@ -266,7 +259,6 @@
                  x-transition:leave-end="opacity-0 translate-y-4 sm:scale-95"
                  class="pointer-events-auto bg-white w-full max-w-6xl max-h-[92vh] rounded-2xl border border-slate-200 shadow-2xl flex flex-col overflow-hidden">
 
-                {{-- Modal Header --}}
                 <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-white shrink-0">
                     <div>
                         <h2 class="text-base sm:text-lg font-semibold text-slate-900">
@@ -284,27 +276,26 @@
                     </button>
                 </div>
 
-                {{-- Modal Scrollable Body --}}
                 <form id="screening-create-form" method="POST" action="{{ route('screenings.store') }}" class="flex-1 overflow-y-auto custom-scrollbar bg-[#F8FAFC]">
                     @csrf
 
                     <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                        {{-- Kolom Kiri --}}
                         <div class="lg:col-span-8 space-y-5">
 
-                            {{-- 1. Identitas Pasien --}}
                             <section class="bg-white rounded-xl border border-slate-200 p-5">
                                 <div class="flex items-center justify-between gap-2 pb-3.5 mb-5 border-b border-slate-100">
                                     <div class="flex items-center gap-2.5">
                                         <span class="w-6 h-6 rounded-md bg-slate-900 text-white text-xs font-semibold flex items-center justify-center">1</span>
                                         <h3 class="text-sm font-semibold text-slate-900">Identitas Pasien & Waktu Skrining</h3>
                                     </div>
-                                    <span x-show="lookupStatus" x-text="lookupStatus" x-cloak
-                                          class="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-med-teal-soft text-med-teal-dark border border-med-teal/20"></span>
+                                    <span x-show="lookupStatus" x-cloak
+                                          class="inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-med-teal"></span>
+                                        <span x-text="lookupStatus"></span>
+                                    </span>
                                 </div>
 
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-5">
-                                    {{-- No. RM --}}
                                     <div class="relative">
                                         <input type="text" id="no_rm" name="no_rm" x-model="noRm" @blur="lookupPatient()" required placeholder=" "
                                                class="peer block w-full rounded-lg border border-slate-300 bg-white px-3.5 pt-3 pb-2.5 text-sm text-slate-900 focus:border-med-blue focus:ring-1 focus:ring-med-blue focus:outline-none transition-colors">
@@ -316,7 +307,6 @@
                                         </label>
                                     </div>
 
-                                    {{-- Nama Pasien --}}
                                     <div class="relative">
                                         <input type="text" id="nama" name="nama" x-model="nama" required placeholder=" "
                                                class="peer block w-full rounded-lg border border-slate-300 bg-white px-3.5 pt-3 pb-2.5 text-sm text-slate-900 focus:border-med-blue focus:ring-1 focus:ring-med-blue focus:outline-none transition-colors">
@@ -328,7 +318,6 @@
                                         </label>
                                     </div>
 
-                                    {{-- Tanggal Lahir --}}
                                     <div class="relative">
                                         <input type="date" id="tgl_lahir" name="tgl_lahir" x-model="tglLahir" required
                                                class="peer block w-full rounded-lg border border-slate-300 bg-white px-3.5 pt-3 pb-2.5 text-sm text-slate-900 focus:border-med-blue focus:ring-1 focus:ring-med-blue focus:outline-none transition-colors">
@@ -338,7 +327,6 @@
                                         </label>
                                     </div>
 
-                                    {{-- Jenis Kelamin (Default Perempuan, Laki-Laki Opsional) --}}
                                     <div class="relative">
                                         <div class="grid grid-cols-2 gap-1.5 rounded-lg border border-slate-300 bg-white p-1.5 pt-2">
                                             <label class="flex items-center justify-center rounded-md py-1.5 text-xs font-medium cursor-pointer transition-colors"
@@ -357,7 +345,6 @@
                                         </span>
                                     </div>
 
-                                    {{-- Tanggal & Jam Skrining (Real-Time WIB) --}}
                                     <div class="relative">
                                         <input type="datetime-local" id="screening_at" name="screening_at"
                                                x-model="screeningAt" @input="manualScreeningTime = true" required
@@ -368,7 +355,6 @@
                                         </label>
                                     </div>
 
-                                    {{-- Nama Nutrisionis --}}
                                     <div class="relative">
                                         <input type="text" id="nutritionist_name" name="nutritionist_name"
                                                value="{{ old('nutritionist_name', auth()->user()->name ?? '') }}" required placeholder=" "
@@ -383,15 +369,14 @@
                                 </div>
 
                                 <div x-show="jenisKelamin === 'L' && screeningType === 'obstetri'" x-cloak
-                                     class="mt-4 rounded-lg bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-xs text-amber-800 flex items-center gap-2">
-                                    <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                     class="mt-4 rounded-lg bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-xs text-slate-700 flex items-center gap-2">
+                                    <svg class="w-4 h-4 text-amber-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
                                     </svg>
-                                    <span>Pasien dipilih <strong>Laki-Laki</strong>. Pastikan pemilihan jalur <strong>Obstetri / Kehamilan</strong> memang sesuai.</span>
+                                    <span>Pasien dipilih <strong class="text-slate-900">Laki-Laki</strong>. Pastikan pemilihan jalur <strong class="text-slate-900">Obstetri / Kehamilan</strong> memang sesuai.</span>
                                 </div>
                             </section>
 
-                            {{-- 2. Pilih Jalur Skrining --}}
                             <section class="bg-white rounded-xl border border-slate-200 p-5">
                                 <div class="flex items-center gap-2.5 pb-3.5 mb-4 border-b border-slate-100">
                                     <span class="w-6 h-6 rounded-md bg-slate-900 text-white text-xs font-semibold flex items-center justify-center">2</span>
@@ -419,11 +404,10 @@
                                 </div>
                             </section>
 
-                            {{-- Jalur A: Obstetri --}}
                             <section x-show="screeningType === 'obstetri'" x-cloak class="bg-white rounded-xl border border-slate-200 p-5">
                                 <div class="flex items-center justify-between pb-3.5 mb-3 border-b border-slate-100">
                                     <h3 class="text-sm font-semibold text-slate-900">A. Parameter Obstetri / Kehamilan / Nifas</h3>
-                                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-med-blue text-white">Jalur A</span>
+                                    <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-med-blue text-white">Jalur A</span>
                                 </div>
 
                                 @php
@@ -478,14 +462,12 @@
                                 </div>
                             </section>
 
-                            {{-- Jalur B: Ginekologi / Onkologi --}}
                             <section x-show="screeningType === 'ginekologi_onkologi'" x-cloak class="bg-white rounded-xl border border-slate-200 p-5 space-y-5">
                                 <div class="flex items-center justify-between pb-3.5 border-b border-slate-100">
                                     <h3 class="text-sm font-semibold text-slate-900">B. Parameter Ginekologi / Onkologi</h3>
-                                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-med-teal text-white">Jalur B</span>
+                                    <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-med-teal text-white">Jalur B</span>
                                 </div>
 
-                                {{-- Poin 1 --}}
                                 <div>
                                     <p class="text-xs sm:text-sm font-medium text-slate-800 mb-2.5">
                                         1. Apakah pasien mengalami penurunan berat badan yang tidak diinginkan dalam 6 bulan terakhir?
@@ -493,12 +475,12 @@
                                     <div class="space-y-2 text-xs sm:text-sm">
                                         @php
                                             $weightOptions = [
-                                                ['code' => 'none',        'label' => 'a. Tidak ada penurunan berat badan', 'score' => 0, 'indent' => false],
-                                                ['code' => 'unsure',      'label' => 'b. Tidak yakin / tidak tahu / terasa baju lebih longgar', 'score' => 2, 'indent' => false],
-                                                ['code' => 'loss_1_5',    'label' => 'c. Ya, turun 1–5 kg', 'score' => 1, 'indent' => true],
-                                                ['code' => 'loss_6_10',   'label' => 'c. Ya, turun 6–10 kg', 'score' => 2, 'indent' => true],
-                                                ['code' => 'loss_11_15',  'label' => 'c. Ya, turun 11–15 kg', 'score' => 3, 'indent' => true],
-                                                ['code' => 'loss_gt_15',  'label' => 'c. Ya, turun > 15 kg', 'score' => 4, 'indent' => true],
+                                                ['code' => 'none', 'label' => 'a. Tidak ada penurunan berat badan', 'score' => 0, 'indent' => false],
+                                                ['code' => 'unsure', 'label' => 'b. Tidak yakin / tidak tahu / terasa baju lebih longgar', 'score' => 2, 'indent' => false],
+                                                ['code' => 'loss_1_5', 'label' => 'c. Ya, turun 1–5 kg', 'score' => 1, 'indent' => true],
+                                                ['code' => 'loss_6_10', 'label' => 'c. Ya, turun 6–10 kg', 'score' => 2, 'indent' => true],
+                                                ['code' => 'loss_11_15', 'label' => 'c. Ya, turun 11–15 kg', 'score' => 3, 'indent' => true],
+                                                ['code' => 'loss_gt_15', 'label' => 'c. Ya, turun > 15 kg', 'score' => 4, 'indent' => true],
                                                 ['code' => 'loss_unsure', 'label' => 'c. Ya, tidak yakin penurunannya', 'score' => 2, 'indent' => true],
                                             ];
                                         @endphp
@@ -521,14 +503,13 @@
                                     </div>
                                 </div>
 
-                                {{-- Poin 2 --}}
                                 <div class="pt-4 border-t border-slate-100">
                                     <p class="text-xs sm:text-sm font-medium text-slate-800 mb-2.5">
                                         2. Apakah asupan makan berkurang karena berkurangnya nafsu makan?
                                     </p>
                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
                                         <label class="flex items-center justify-between rounded-lg border px-3.5 py-2 cursor-pointer transition-colors"
-                                               :class="gynReducedIntake === '0' ? 'border-med-teal bg-med-teal-soft/70' : 'border-slate-200 hover:bg-slate-50'">
+                                               :class="gynReducedIntake === '0' ? 'border-med-teal bg-med-teal-soft/70 text-slate-900' : 'border-slate-200 text-slate-700 hover:bg-slate-50'">
                                             <span class="flex items-center gap-2.5">
                                                 <input type="radio" name="gyn_reduced_intake" value="0" x-model="gynReducedIntake"
                                                        :required="screeningType === 'ginekologi_onkologi'" class="accent-med-teal">
@@ -538,7 +519,7 @@
                                                   :class="gynReducedIntake === '0' ? 'bg-med-teal text-white' : 'bg-slate-100 text-slate-600'">Skor 0</span>
                                         </label>
                                         <label class="flex items-center justify-between rounded-lg border px-3.5 py-2 cursor-pointer transition-colors"
-                                               :class="gynReducedIntake === '1' ? 'border-med-teal bg-med-teal-soft/70' : 'border-slate-200 hover:bg-slate-50'">
+                                               :class="gynReducedIntake === '1' ? 'border-med-teal bg-med-teal-soft/70 text-slate-900' : 'border-slate-200 text-slate-700 hover:bg-slate-50'">
                                             <span class="flex items-center gap-2.5">
                                                 <input type="radio" name="gyn_reduced_intake" value="1" x-model="gynReducedIntake"
                                                        :required="screeningType === 'ginekologi_onkologi'" class="accent-med-teal">
@@ -550,7 +531,6 @@
                                     </div>
                                 </div>
 
-                                {{-- Poin 3 --}}
                                 <div class="pt-4 border-t border-slate-100">
                                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-3">
                                         <p class="text-xs sm:text-sm font-medium text-slate-800">3. Pasien dengan diagnosis khusus?</p>
@@ -597,7 +577,6 @@
                                 </div>
                             </section>
 
-                            {{-- 3. Pelaporan TTG --}}
                             <section class="bg-white rounded-xl border border-slate-200 p-5">
                                 <div class="flex items-center gap-2.5 pb-3.5 mb-4 border-b border-slate-100">
                                     <span class="w-6 h-6 rounded-md bg-slate-900 text-white text-xs font-semibold flex items-center justify-center">3</span>
@@ -631,7 +610,6 @@
                             </section>
                         </div>
 
-                        {{-- Kolom Kanan: Ringkasan Klinis --}}
                         <aside class="lg:col-span-4 lg:sticky lg:top-6">
                             <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
                                 <div class="h-1 w-full" :class="needsTtg ? 'bg-rose-600' : 'bg-med-blue'"></div>
@@ -653,12 +631,14 @@
                                               x-text="computedScore"></span>
                                     </div>
 
-                                    <div class="rounded-lg p-3.5 text-xs border"
-                                         :class="needsTtg ? 'bg-rose-50 border-rose-200 text-rose-800' : 'bg-med-teal-soft border-med-teal/25 text-med-teal-dark'">
+                                    <div class="rounded-lg p-3.5 text-xs bg-slate-50 border border-slate-200">
                                         <template x-if="needsTtg">
                                             <div>
-                                                <div class="font-semibold mb-1">Rujuk Pengkajian Lanjut TTG</div>
-                                                <p class="leading-relaxed opacity-90"
+                                                <div class="font-semibold text-slate-900 flex items-center gap-2 mb-1">
+                                                    <span class="w-2 h-2 rounded-full bg-rose-600 shrink-0"></span>
+                                                    <span>Rujuk Pengkajian Lanjut TTG</span>
+                                                </div>
+                                                <p class="leading-relaxed text-slate-600"
                                                    x-text="screeningType === 'obstetri'
                                                        ? 'Jawaban Ya ≥ 1 pada parameter Obstetri. Lakukan pengkajian lanjut dan laporkan ke TTG.'
                                                        : 'Total skor ≥ 2 dan/atau pasien memiliki diagnosis khusus. Lakukan pengkajian lanjut oleh TTG.'">
@@ -667,8 +647,11 @@
                                         </template>
                                         <template x-if="!needsTtg">
                                             <div>
-                                                <div class="font-semibold mb-1">Risiko Gizi Rendah</div>
-                                                <p class="leading-relaxed opacity-90">
+                                                <div class="font-semibold text-slate-900 flex items-center gap-2 mb-1">
+                                                    <span class="w-2 h-2 rounded-full bg-med-teal shrink-0"></span>
+                                                    <span>Risiko Gizi Rendah</span>
+                                                </div>
+                                                <p class="leading-relaxed text-slate-600">
                                                     Belum memenuhi ambang batas rujukan Tim Terapi Gizi (TTG).
                                                 </p>
                                             </div>
@@ -688,7 +671,6 @@
                     </div>
                 </form>
 
-                {{-- Modal Footer --}}
                 <div class="px-6 py-4 border-t border-slate-200 bg-white flex items-center justify-end gap-2.5 shrink-0">
                     <button type="button" @click="closeModal()"
                             class="px-4 py-2 rounded-lg border border-slate-200 text-sm font-medium text-slate-600 hover:bg-slate-50 transition-colors">
@@ -746,12 +728,17 @@ function formatWibClock() {
 
 function screeningDashboard() {
     const scoreMap = {
-        none: 0, unsure: 2, loss_1_5: 1, loss_6_10: 2,
-        loss_11_15: 3, loss_gt_15: 4, loss_unsure: 2
+        none: 0,
+        unsure: 2,
+        loss_1_5: 1,
+        loss_6_10: 2,
+        loss_11_15: 3,
+        loss_gt_15: 4,
+        loss_unsure: 2,
     };
 
     const oldScreeningAt = @json(old('screening_at'));
-    const oldReportedAt  = @json(old('reported_to_ttg_at'));
+    const oldReportedAt = @json(old('reported_to_ttg_at'));
 
     return {
         modalOpen: @json($errors->any()),
