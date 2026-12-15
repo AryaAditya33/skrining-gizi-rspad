@@ -28,7 +28,6 @@
         margin: 14mm 15mm;
     }
 
-    /* Styling Khusus Lembar Rekam Medis */
     .rm-paper {
         font-family: Arial, Helvetica, sans-serif;
         font-size: 11px;
@@ -36,6 +35,7 @@
         color: #000000;
         background: #ffffff;
         width: 210mm;
+        min-width: 210mm;
         min-height: 297mm;
         padding: 15mm 16mm;
         box-sizing: border-box;
@@ -170,7 +170,8 @@
     }
 
     @media print {
-        html, body {
+        html,
+        body {
             background: #ffffff !important;
             margin: 0 !important;
             padding: 0 !important;
@@ -178,6 +179,7 @@
 
         .rm-paper {
             width: 100% !important;
+            min-width: 0 !important;
             min-height: auto !important;
             padding: 0 !important;
             margin: 0 !important;
@@ -197,119 +199,130 @@
     $reportedAtWib = optional($screening->reported_to_ttg_at)->timezone('Asia/Jakarta');
 @endphp
 
-<div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+<div class="flex flex-col 2xl:flex-row gap-6 items-start print:block">
 
-    {{-- PANEL KIRI: RINGKASAN DOKUMEN (Rapi, No. RM di Atas, Tanpa Badge) --}}
-    <aside class="xl:col-span-3 space-y-4 xl:sticky xl:top-24 print:hidden">
-        <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+    <aside class="w-full 2xl:w-[310px] 2xl:shrink-0 2xl:sticky 2xl:top-24 print:hidden">
+        <div class="grid grid-cols-1 md:grid-cols-12 2xl:grid-cols-1 gap-4">
 
-            {{-- Blok Identitas Utama (No. RM sebagai Primary Key di Paling Atas) --}}
-            <div class="p-5 bg-slate-50/70 border-b border-slate-200">
-                <div class="flex items-center justify-between gap-2">
-                    <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">No. Rekam Medis</span>
-                    <span class="text-[11px] font-medium text-slate-400">Format A4</span>
-                </div>
-                <div class="mt-1 text-xl font-bold text-med-blue tracking-tight tabular-nums">
-                    {{ $screening->patient->no_rm }}
-                </div>
-
-                <div class="mt-3 pt-3 border-t border-slate-200/80">
-                    <div class="text-sm font-semibold text-slate-900 leading-snug">
-                        {{ $screening->patient->nama }}
+            <div class="md:col-span-8 2xl:col-span-1 bg-white rounded-xl border border-slate-200 overflow-hidden flex flex-col">
+                <div class="px-5 py-3.5 border-b border-slate-200 bg-white flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <svg class="w-4 h-4 text-med-blue shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+                        </svg>
+                        <h2 class="text-xs font-semibold text-slate-800 truncate">Data Skrining Gizi Lanjut</h2>
                     </div>
-                    <div class="mt-1 text-xs text-slate-500 tabular-nums">
-                        {{ $screening->patient->jenis_kelamin === 'L' ? 'Laki-Laki' : 'Perempuan' }}
-                        <span class="mx-1.5 text-slate-300">•</span>
-                        Lahir {{ $screening->patient->tgl_lahir->format('d/m/Y') }}
+                    <span class="text-[11px] font-medium text-slate-400 shrink-0">Format A4</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-12 2xl:grid-cols-1 flex-1">
+                    <div class="sm:col-span-5 2xl:col-span-1 p-5 bg-slate-50/70 border-b sm:border-b-0 sm:border-r 2xl:border-r-0 2xl:border-b border-slate-200 flex flex-col justify-center">
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">No. Rekam Medis</span>
+                        <div class="mt-1 text-xl font-bold text-med-blue tracking-tight tabular-nums">
+                            {{ $screening->patient->no_rm }}
+                        </div>
+
+                        <div class="mt-3 pt-3 border-t border-slate-200/80">
+                            <div class="text-sm font-semibold text-slate-900 leading-snug">
+                                {{ $screening->patient->nama }}
+                            </div>
+                            <div class="mt-1 text-xs text-slate-500 tabular-nums">
+                                {{ $screening->patient->jenis_kelamin === 'L' ? 'Laki-Laki' : 'Perempuan' }}
+                                <span class="mx-1.5 text-slate-300">•</span>
+                                Lahir {{ $screening->patient->tgl_lahir->format('d/m/Y') }}
+                            </div>
+                        </div>
                     </div>
+
+                    <dl class="sm:col-span-7 2xl:col-span-1 px-5 py-2 divide-y divide-slate-100 text-xs flex flex-col justify-center">
+                        <div class="py-3 flex items-baseline justify-between gap-3">
+                            <dt class="text-slate-500 shrink-0">Jalur Skrining</dt>
+                            <dd class="text-right font-semibold {{ $isA ? 'text-med-blue' : 'text-med-teal-dark' }}">
+                                {{ $isA ? 'Obstetri / Kehamilan' : 'Ginekologi / Onkologi' }}
+                            </dd>
+                        </div>
+
+                        <div class="py-3 flex items-baseline justify-between gap-3">
+                            <dt class="text-slate-500 shrink-0">Hasil Evaluasi</dt>
+                            <dd class="text-right">
+                                <span class="font-semibold {{ $screening->needs_ttg_followup ? 'text-rose-600' : 'text-med-teal-dark' }}">
+                                    {{ $screening->needs_ttg_followup ? 'Rujuk TTG' : 'Risiko Rendah' }}
+                                </span>
+                                <span class="text-slate-400 font-medium tabular-nums ml-1">
+                                    ({{ $isA ? $screening->total_score . '/4' : 'Skor ' . $screening->total_score }})
+                                </span>
+                            </dd>
+                        </div>
+
+                        <div class="py-3 flex items-baseline justify-between gap-3">
+                            <dt class="text-slate-500 shrink-0">Nutrisionis</dt>
+                            <dd class="text-right font-medium text-slate-800">
+                                {{ $screening->nutritionist_name }}
+                            </dd>
+                        </div>
+
+                        <div class="py-3 flex items-baseline justify-between gap-3">
+                            <dt class="text-slate-500 shrink-0">Waktu Skrining</dt>
+                            <dd class="text-right font-medium text-slate-800 tabular-nums">
+                                {{ $screeningAtWib->format('d/m/Y, H:i') }} WIB
+                            </dd>
+                        </div>
+                    </dl>
                 </div>
             </div>
 
-            {{-- Rincian Skrining (Key-Value Rata Kiri-Kanan, Teks Berwarna Tanpa Label) --}}
-            <dl class="px-5 py-2 divide-y divide-slate-100 text-xs">
-                <div class="py-3 flex items-baseline justify-between gap-3">
-                    <dt class="text-slate-500 shrink-0">Jalur Skrining</dt>
-                    <dd class="text-right font-semibold {{ $isA ? 'text-med-blue' : 'text-med-teal-dark' }}">
-                        {{ $isA ? 'Obstetri / Kehamilan' : 'Ginekologi / Onkologi' }}
-                    </dd>
+            <div class="md:col-span-4 2xl:col-span-1 flex flex-col gap-4">
+                <div class="bg-white rounded-xl border border-slate-200 p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                        <h2 class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2.5">Status Pelaporan TTG</h2>
+
+                        @if ($screening->is_reported_to_ttg)
+                            <div class="text-xs font-semibold text-med-teal-dark">Sudah Dilaporkan</div>
+                            <div class="mt-0.5 text-xs text-slate-500 tabular-nums">
+                                {{ $reportedAtWib?->format('d/m/Y, H:i') }} WIB
+                            </div>
+                        @elseif ($screening->needs_ttg_followup)
+                            <div class="text-xs font-semibold text-rose-600">Belum Dilaporkan</div>
+                            <p class="mt-1 text-xs text-slate-500 leading-relaxed">
+                                Dokumen tetap dapat dicetak, atau tandai sudah dilaporkan agar centang "Ya" langsung terisi di surat.
+                            </p>
+                        @else
+                            <div class="text-xs font-medium text-slate-600">Tidak Memerlukan Rujukan TTG</div>
+                        @endif
+                    </div>
+
+                    @if ($screening->needs_ttg_followup && ! $screening->is_reported_to_ttg)
+                        <form method="POST"
+                              action="{{ route('screenings.report-ttg', $screening) }}"
+                              onsubmit="event.preventDefault(); confirmPreviewReport(this, @js($screening->patient->nama));"
+                              class="mt-4">
+                            @csrf
+                            @method('PATCH')
+                            <button type="submit"
+                                    class="w-full px-4 py-2 rounded-lg bg-med-teal text-white text-xs font-medium hover:bg-med-teal-dark transition-colors">
+                                Tandai Sudah Dilaporkan
+                            </button>
+                        </form>
+                    @endif
                 </div>
 
-                <div class="py-3 flex items-baseline justify-between gap-3">
-                    <dt class="text-slate-500 shrink-0">Hasil Evaluasi</dt>
-                    <dd class="text-right">
-                        <span class="font-semibold {{ $screening->needs_ttg_followup ? 'text-rose-600' : 'text-med-teal-dark' }}">
-                            {{ $screening->needs_ttg_followup ? 'Rujuk TTG' : 'Risiko Rendah' }}
-                        </span>
-                        <span class="text-slate-400 font-medium tabular-nums ml-1">
-                            ({{ $isA ? $screening->total_score . '/4' : 'Skor ' . $screening->total_score }})
-                        </span>
-                    </dd>
+                <div class="bg-white rounded-xl border border-slate-200 px-4 py-3 text-xs text-slate-500 leading-relaxed">
+                    <span class="font-semibold text-slate-700">Tips Cetak:</span> Gunakan ukuran <strong>A4 Portrait</strong> dan matikan <em>Headers and Footers</em> pada dialog cetak browser.
                 </div>
-
-                <div class="py-3 flex items-baseline justify-between gap-3">
-                    <dt class="text-slate-500 shrink-0">Nutrisionis</dt>
-                    <dd class="text-right font-medium text-slate-800">
-                        {{ $screening->nutritionist_name }}
-                    </dd>
-                </div>
-
-                <div class="py-3 flex items-baseline justify-between gap-3">
-                    <dt class="text-slate-500 shrink-0">Waktu Skrining</dt>
-                    <dd class="text-right font-medium text-slate-800 tabular-nums">
-                        {{ $screeningAtWib->format('d/m/Y, H:i') }} WIB
-                    </dd>
-                </div>
-            </dl>
-        </div>
-
-        {{-- Kartu Status Pelaporan TTG --}}
-        <div class="bg-white rounded-xl border border-slate-200 p-5">
-            <div class="flex items-center justify-between mb-2.5">
-                <h2 class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Status Pelaporan TTG</h2>
             </div>
 
-            @if ($screening->is_reported_to_ttg)
-                <div class="text-xs font-semibold text-med-teal-dark">Sudah Dilaporkan</div>
-                <div class="mt-0.5 text-xs text-slate-500 tabular-nums">
-                    {{ $reportedAtWib?->format('d/m/Y, H:i') }} WIB
-                </div>
-            @elseif ($screening->needs_ttg_followup)
-                <div class="text-xs font-semibold text-rose-600">Belum Dilaporkan</div>
-                <p class="mt-1 text-xs text-slate-500 leading-relaxed mb-3.5">
-                    Dokumen tetap dapat dicetak, atau tandai sudah dilaporkan agar centang "Ya" langsung terisi di surat.
-                </p>
-                <form method="POST"
-                      action="{{ route('screenings.report-ttg', $screening) }}"
-                      onsubmit="event.preventDefault(); confirmPreviewReport(this, @js($screening->patient->nama));">
-                    @csrf
-                    @method('PATCH')
-                    <button type="submit"
-                            class="w-full px-4 py-2 rounded-lg bg-med-teal text-white text-xs font-medium hover:bg-med-teal-dark transition-colors">
-                        Tandai Sudah Dilaporkan
-                    </button>
-                </form>
-            @else
-                <div class="text-xs font-medium text-slate-600">Tidak Memerlukan Rujukan TTG</div>
-            @endif
-        </div>
-
-        <div class="bg-white rounded-xl border border-slate-200 px-4 py-3.5 text-xs text-slate-500 leading-relaxed">
-            <span class="font-semibold text-slate-700">Tips Cetak:</span> Gunakan ukuran <strong>A4 Portrait</strong> dan matikan <em>Headers and Footers</em> pada dialog cetak browser.
         </div>
     </aside>
 
-    {{-- PANEL KANAN: KANVAS PREVIEW KERTAS A4 --}}
-    <section class="xl:col-span-9 print:col-span-12">
-        <div class="bg-slate-200/70 rounded-2xl border border-slate-200 p-4 sm:p-8 overflow-x-auto custom-scrollbar print:bg-transparent print:border-0 print:p-0 print:overflow-visible">
+    <section class="w-full flex-1 min-w-0 print:w-full">
+        <div class="bg-slate-200/70 rounded-2xl border border-slate-200 p-4 sm:p-6 overflow-x-auto custom-scrollbar print:bg-transparent print:border-0 print:p-0 print:overflow-visible">
             <div class="rm-paper mx-auto border border-slate-300 shadow-sm print:border-0 print:shadow-none">
 
-                {{-- Kop Instansi --}}
                 <div class="rm-kop">
                     MARKAS BESAR TNI ANGKATAN DARAT<br>
                     RSPAD GATOT SOEBROTO
                 </div>
 
-                {{-- Header Identitas & Judul Formulir --}}
                 <table class="rm-table">
                     <tr>
                         <td class="rm-title-cell">
@@ -360,7 +373,6 @@
                     Pilih Salah Satu Skrining gizi sesuai kondisi pasien
                 </p>
 
-                {{-- BAGIAN A: OBSTETRI / KEHAMILAN / NIFAS --}}
                 <div class="rm-section-title">
                     A. <span class="rm-box">{{ $isA ? '✓' : '' }}</span> Skrining gizi untuk pasien dengan masalah obstetri/ Kehamilan/Nifas :
                 </div>
@@ -425,7 +437,6 @@
                     <u>{{ $isA && $reportedAtWib ? $reportedAtWib->format('d/m/Y H:i') . ' WIB' : '..........................' }}</u>
                 </div>
 
-                {{-- BAGIAN B: GINEKOLOGI / ONKOLOGI --}}
                 <div class="rm-section-title" style="margin-top: 15px;">
                     B. <span class="rm-box">{{ $isB ? '✓' : '' }}</span> Skrining gizi untuk pasien dengan masalah Ginekologi/Onkologi:
                 </div>
@@ -460,10 +471,10 @@
                         </tr>
                         @php
                             $subWeightRows = [
-                                ['code' => 'loss_1_5',    'label' => '1-5 kg',                   'score' => 1],
-                                ['code' => 'loss_6_10',   'label' => '6-10 kg',                  'score' => 2],
-                                ['code' => 'loss_11_15',  'label' => '11-15 kg',                 'score' => 3],
-                                ['code' => 'loss_gt_15',  'label' => '>15 kg',                   'score' => 4],
+                                ['code' => 'loss_1_5', 'label' => '1-5 kg', 'score' => 1],
+                                ['code' => 'loss_6_10', 'label' => '6-10 kg', 'score' => 2],
+                                ['code' => 'loss_11_15', 'label' => '11-15 kg', 'score' => 3],
+                                ['code' => 'loss_gt_15', 'label' => '>15 kg', 'score' => 4],
                                 ['code' => 'loss_unsure', 'label' => 'Tidak yakin penurunannya', 'score' => 2],
                             ];
                         @endphp
@@ -522,7 +533,6 @@
                     <u>{{ $isB && $reportedAtWib ? $reportedAtWib->format('d/m/Y H:i') . ' WIB' : '..........................' }}</u>
                 </div>
 
-                {{-- Tanda Tangan Nutrisionis --}}
                 <div class="rm-sign-wrap">
                     <div class="rm-sign-box">
                         <div>Nutrisionis</div>

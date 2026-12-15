@@ -741,7 +741,7 @@ function screeningDashboard() {
     const oldReportedAt = @json(old('reported_to_ttg_at'));
 
     return {
-        modalOpen: @json($errors->any()),
+        modalOpen: @json($errors->any() || request()->boolean('open_modal')),
         liveClockWib: formatWibClock(),
 
         noRm: @json(old('no_rm', '')),
@@ -767,6 +767,10 @@ function screeningDashboard() {
         isReported: @json(old('is_reported_to_ttg', '0')),
 
         initClock() {
+            if (window.location.search.includes('open_modal=1')) {
+                window.history.replaceState({}, '', '{{ route('screenings.index') }}');
+            }
+
             setInterval(() => {
                 this.liveClockWib = formatWibClock();
                 const currentWib = getWibDateTimeLocal();
